@@ -1,0 +1,4 @@
+# Draftmux / editor leftovers
+*.lock
+.DS_Store
+Thumbs.db

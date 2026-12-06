@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230969da'/%3E%3Crect x='7' y='9' width='18' height='14' rx='2' fill='none' stroke='white' stroke-width='2.2'/%3E%3Ccircle cx='13' cy='14.5' r='1.9' fill='white'/%3E%3Cpath d='M9 21l4.6-4.6 3 3L20 16l3.6 3.6' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rpi扩展在rpi-web内的ui校对</title>
+<meta name="description" content="rpi 扩展在 rpi-web 内的 UI 校对记录：有专属 UI 的扩展清单与逐张截图的校对意见。">
+<style>
+:root { color-scheme: light; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0;
+  --bg: #ffffff; --soft: #f6f8fa; --accent: #0969da; --mark: #fff8c5; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+  "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 96px; }
+h1 { font-size: 1.9rem; line-height: 1.3; margin: 0 0 28px; letter-spacing: .01em; }
+h2 { font-size: 1.25rem; margin: 56px 0 16px; padding-left: 12px;
+  border-left: 4px solid var(--accent); line-height: 1.3; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px;
+  display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left;
+  vertical-align: top; }
+th { background: var(--soft); font-weight: 600; white-space: nowrap; }
+tbody tr:nth-child(2n) { background: #fbfcfd; }
+code { font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--soft); border: 1px solid var(--line); border-radius: 5px;
+  padding: 1px 5px; }
+figure.shot { margin: 0; }
+.shot-link { display: block; cursor: zoom-in; }
+.shot-link img, .lb img { display: block; max-width: 100%; height: auto; }
+.shot-link img { border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(31,35,40,.06); transition: box-shadow .15s ease; }
+.shot-link:hover img, .shot-link:focus-visible img { box-shadow: 0 0 0 3px #0969da40; }
+figcaption { font-size: 13px; color: var(--muted); margin: 8px 2px 0; }
+.remark { background: var(--mark); border-left: 3px solid #d4a72c;
+  padding: 12px 16px; margin: 14px 0 0; border-radius: 0 8px 8px 0; }
+.remark p { margin: 0; }
+footer p { color: var(--muted); font-size: 14px; margin: 64px 0 0;
+  border-top: 1px solid var(--line); padding-top: 18px; }
+
+/* lightbox */
+.lb { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center;
+  justify-content: center; background: rgba(0,0,0,.86); padding: 24px;
+  cursor: zoom-out; }
+.lb.open { display: flex; }
+.lb img { max-width: 100%; max-height: 100%; width: auto; height: auto;
+  object-fit: contain; background: #fff; border-radius: 4px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.5); transform-origin: center center;
+  transition: transform .12s ease-out; cursor: grab; touch-action: none; }
+.lb img.dragging { cursor: grabbing; transition: none; }
+.lb-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 18px;
+  align-items: center; justify-content: center; padding: 14px;
+  color: #e6edf3; font-family: inherit; font-size: 14px; line-height: 1.4; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+.lb-bar a { color: #e6edf3; }
+.lb-btn { position: fixed; top: 16px; width: 44px; height: 44px; border: 0;
+  border-radius: 8px; background: rgba(255,255,255,.12); color: #fff;
+  font-size: 26px; line-height: 44px; text-align: center; cursor: pointer; }
+.lb-btn:hover { background: rgba(255,255,255,.22); }
+.lb-close { right: 16px; }
+.lb-prev { left: 16px; top: 50%; margin-top: -22px; }
+.lb-next { right: 72px; top: 50%; margin-top: -22px; }
+@media (max-width: 640px) {
+  main { padding: 24px 14px 72px; }
+  h1 { font-size: 1.45rem; }
+  h2 { margin-top: 40px; }
+  .lb-prev { left: 8px; } .lb-next { right: 8px; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>rpi扩展在rpi-web内的ui校对</h1>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>扩展</th>
+<th>已装版本</th>
+<th>rpi-web 内的 UI</th>
+<th>触发方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>rpi-web</code>（宿主自身）</td>
+<td>0.1.114</td>
+<td>整个工作区：侧栏、时间线、执行轨迹、设置、文件预览、Provider 管理</td>
+<td>服务启动</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>rpi-todo</code></td>
+<td>0.3.7</td>
+<td>待办清单卡 <code>TodoCard</code></td>
+<td>调用 <code>todo</code> 工具</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>rpi-ask-user</code></td>
+<td>0.1.13</td>
+<td>提问弹窗 + 历史提问卡 <code>AskCard</code></td>
+<td>调用 <code>ask_user</code> 工具</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>rpi-permission-gate</code></td>
+<td>0.1.8</td>
+<td>审批弹窗 <code>DialogOverlay</code>（拦截 bash/write/edit/background）</td>
+<td>host 启动带 <code>--permission-gate</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>rpi-plan-mode</code></td>
+<td>0.2.6</td>
+<td>计划卡片 <code>PlanCard</code></td>
+<td><code>plan_mode_start</code> → <code>plan_mode_complete</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>rpi-orchestrator</code></td>
+<td>0.1.20</td>
+<td>DAG 计划卡片（与 plan-mode 共用 <code>PlanCard</code>）</td>
+<td><code>plan</code> 工具返回 graph.render 文本</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>rpi-subagents</code></td>
+<td>0.1.21</td>
+<td>委派卡片 <code>DelegationCard</code></td>
+<td><code>delegate_task</code> 工具</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>rpi-codemode</code></td>
+<td>0.1.20</td>
+<td>子调用检查面板（&quot;Inspect child calls&quot;）</td>
+<td>模型调用 <code>codemode</code> 执行一段 JS；JS 内部通过 <code>tools.call()</code> 再调用其它工具时，展开 codemode 那条调用出现面板</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>rpi-office</code></td>
+<td>0.1.4</td>
+<td>文件预览（docx/xlsx/pptx，UI 本体属于 rpi-web 的 <code>FilePreview</code>，office 只供数据）</td>
+<td>office 工具返回文件路径，用户点击预览</td>
+</tr>
+</tbody>
+</table>
+<h2>1</h2>
+<figure class="shot"><a class="shot-link" href="img/1.png" target="_blank" rel="noopener"><img src="img/1.png" alt="截图 1" /></a><figcaption>点击查看大图</figcaption></figure>
+<div class="remark"><p>permission扩展ui</p></div>
+<h2>2</h2>
+<figure class="shot"><a class="shot-link" href="img/2.png" target="_blank" rel="noopener"><img src="img/2.png" alt="截图 2" /></a><figcaption>点击查看大图</figcaption></figure>
+<div class="remark"><p>codemode ui有点糙，虽然不影响使用，所有键可以正常点按</p></div>
+<h2>3</h2>
+<figure class="shot"><a class="shot-link" href="img/3.png" target="_blank" rel="noopener"><img src="img/3.png" alt="截图 3" /></a><figcaption>点击查看大图</figcaption></figure>
+<div class="remark"><p>plan mode complete显示的面板并没有对md格式进行渲染</p></div>
+<h2>4</h2>
+<figure class="shot"><a class="shot-link" href="img/4.png" target="_blank" rel="noopener"><img src="img/4.png" alt="截图 4" /></a><figcaption>点击查看大图</figcaption></figure>
+<div class="remark"><p>plan_mode_start的显示有点丑陋，但确实符合语义：计划目标</p></div>
+<h2>5</h2>
+<figure class="shot"><a class="shot-link" href="img/5.png" target="_blank" rel="noopener"><img src="img/5.png" alt="截图 5" /></a><figcaption>点击查看大图</figcaption></figure>
+<div class="remark"><p>ask_user本次修改后，确实解决了提问卡全局化锁住web的问题，但目前显示效果较差。参考zcode,后续会让提示卡遮挡对话框，并精简提问题型（详见代办）</p></div>
+<p>总而言之，目前扩展在rpi-web中的ui无使用上的障碍，已知缺陷是能够在后续修复中得到快速解决的。</p>
+
+<footer><p>截图按拍摄时间从新到旧排列。点击任意截图可放大查看，支持滚轮缩放与拖拽。</p></footer>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="截图大图查看">
+  <img alt="">
+  <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="关闭（Esc）">&times;</button>
+  <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="上一张（←）">&#8249;</button>
+  <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="下一张（→）">&#8250;</button>
+  <div class="lb-bar"><span id="lb-caption"></span><span id="lb-counter"></span><a id="lb-original" href="#" target="_blank" rel="noopener">在新标签页打开原图</a></div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lb');
+  var img = lb.querySelector('img');
+  var cap = document.getElementById('lb-caption');
+  var counter = document.getElementById('lb-counter');
+  var orig = document.getElementById('lb-original');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.shot-link'));
+  var current = 0;
+
+  function show(i) {
+    current = (i + links.length) % links.length;
+    var src = links[current].getAttribute('href');
+    img.classList.remove('dragging');
+    img.style.transform = '';
+    scale = 1; dx = 0; dy = 0;
+    img.src = src;
+    img.alt = links[current].querySelector('img').alt || '';
+    orig.href = src;
+    var n = document.querySelectorAll('figure.shot').length;
+    var fig = document.querySelectorAll('figure.shot')[current];
+    var h2 = fig && fig.previousElementSibling;
+    var label = h2 && /^h2$/i.test(h2.tagName) ? '第 ' + h2.textContent.trim() + ' 张' : '';
+    cap.textContent = label;
+    counter.textContent = (current + 1) + ' / ' + links.length;
+    // focus the close button so Escape / Tab stay inside the dialog
+    document.getElementById('lb-close').focus();
+  }
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    lb.classList.remove('open');
+    img.src = '';
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    if (lastTrigger) { lastTrigger.focus(); lastTrigger = null; }
+  }
+  var lastTrigger = null;
+
+  links.forEach(function (a, i) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      lastTrigger = a;
+      open(i);
+    });
+  });
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(current - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(current + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === img) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') { close(); }
+    else if (e.key === 'ArrowLeft') { show(current - 1); }
+    else if (e.key === 'ArrowRight') { show(current + 1); }
+  });
+
+  // wheel zoom + drag pan on the enlarged image
+  var scale = 1, dx = 0, dy = 0;
+  function apply() {
+    img.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')';
+  }
+  img.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var k = e.deltaY < 0 ? 1.2 : 1 / 1.2;
+    scale = Math.min(8, Math.max(1, scale * k));
+    if (scale === 1) { dx = 0; dy = 0; }
+    apply();
+  }, { passive: false });
+  img.addEventListener('dblclick', function () {
+    scale = scale > 1 ? 1 : 2.5; dx = 0; dy = 0; apply();
+  });
+  var drag = null;
+  img.addEventListener('pointerdown', function (e) {
+    drag = { x: e.clientX - dx, y: e.clientY - dy, moved: false };
+    img.classList.add('dragging');
+    img.setPointerCapture(e.pointerId);
+  });
+  img.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    if (Math.abs(e.clientX - drag.x - dx) > 3 || Math.abs(e.clientY - drag.y - dy) > 3) drag.moved = true;
+    dx = e.clientX - drag.x; dy = e.clientY - drag.y; apply();
+  });
+  img.addEventListener('pointerup', function (e) {
+    img.classList.remove('dragging');
+    var wasDrag = drag && drag.moved;
+    drag = null;
+    if (wasDrag) { suppressClick = true; setTimeout(function () { suppressClick = false; }, 0); }
+  });
+  var suppressClick = false;
+  img.addEventListener('click', function (e) {
+    if (suppressClick) { e.stopPropagation(); e.preventDefault(); }
+  });
+})();
+</script>
+</body>
+</html>
